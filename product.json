@@ -2,7 +2,7 @@
   "name": "Zalo Account Checker API",
   "brand": "NumDetect",
   "repository": "numdetect/zalo-number-checker-api",
-  "description": "Zalo account checks by phone number or email address: real-time single checks and mixed-country bulk jobs.",
+  "description": "Zalo registration signals for phone numbers. NumDetect API documentation, result fields and billing rules.",
   "official_site": "https://numdetect.com",
   "canonical_docs": "https://numdetect.com/docs/",
   "base_url": "https://api.numdetect.com",
@@ -53,5 +53,5 @@
   ],
   "pricing_url": "https://numdetect.com/pricing/",
   "license": "MIT",
-  "last_reviewed": "2026-11-30"
+  "last_reviewed": "2026-12-14"
 }

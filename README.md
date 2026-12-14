@@ -1,6 +1,8 @@
 # Zalo Account Checker API | NumDetect
 
-Check whether a phone number has a Zalo account with the NumDetect API: one input in real time, or a whole list as a bulk job that returns one result file. This is the official NumDetect example repository, with runnable clients in seven languages.
+Zalo registration signals for phone numbers. NumDetect API documentation, result fields and billing rules.
+
+This guide covers phone numbers only. A billing minimum applies to the charge for a group, even when the file contains fewer rows. Treat `unknown` as unresolved.
 
 - **API documentation:** https://numdetect.com/docs/
 - **API base URL:** `https://api.numdetect.com`
@@ -14,7 +16,7 @@ Check whether a phone number has a Zalo account with the NumDetect API: one inpu
 |---|---|---|---|---|---|
 | Zalo | `zalo` | phone number (E.164) | Yes | `registered` | https://numdetect.com/products/zalo/ |
 
-| Product ID | Bulk minimum per country group |
+| Product ID | Minimum billed per group |
 |---|---|
 | `zalo` | 500 |
 
@@ -22,7 +24,7 @@ Read `GET /api/v1/products` before relying on these lists: it returns the produc
 
 ## Single check — `POST /api/v1/checks`
 
-Send one phone number (with its `+` country code) or one email address and the product IDs to check. The request waits until every product answers (up to about 45 seconds).
+Send one phone number (with its `+` country code) and the product IDs to check. The request waits until every product answers (up to about 45 seconds).
 
 ```bash
 curl --fail-with-body -sS -X POST "https://api.numdetect.com/api/v1/checks" \
@@ -129,7 +131,7 @@ Every client reads `NUMDETECT_API_KEY` and supports `MODE` = `single`, `bulk`.
 | PHP | [`examples/php`](examples/php) | `php client.php` |
 | Shell / curl | [`examples/shell`](examples/shell) | `./client.sh` |
 
-`examples/numbers.csv` hold reserved example inputs that only show the file format. Use your own authorized list.
+`examples/numbers.csv` holds reserved example inputs that only show the file format. Use your own authorized list.
 
 ## Official resources and responsible use
 
@@ -143,4 +145,4 @@ A result is an account signal at the time of checking; it does not establish ide
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by NumDetect.*
+*Last reviewed: 2026-12-14 · Maintained by NumDetect.*

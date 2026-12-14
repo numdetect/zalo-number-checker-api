@@ -11,10 +11,11 @@
 - `zalo` — Zalo (phone number (E.164); single and bulk; bulk minimum 500 per country group). Fields: registered. https://numdetect.com/products/zalo/
 
 ## Integration facts
+- This guide covers phone numbers only.
 - Base URL https://api.numdetect.com; header Authorization: Bearer <key>; GET /api/v1/products is the live catalog.
-- Single: POST /api/v1/checks {"phone" or "email", "products": [...]}; results sorted by product_id; status success (charged, has fields) / unknown / failed (free).
-- Bulk: POST /api/v1/bulk-jobs multipart file + products (+ header, column, country, max_cost); GET /api/v1/bulk-jobs/{id} until status is not running; result_url valid 10 minutes.
+- Single: POST /api/v1/checks (phone); results sorted by product_id; status success (charged, has fields) / unknown / failed (free).
+- Bulk: POST /api/v1/bulk-jobs multipart file + products (+ header, column, country, max_cost); GET /api/v1/bulk-jobs/{id} until status is not running; when result_ready is true, result_url is valid for 10 minutes.
 - result.csv adds numdetect_status, numdetect_country, <product>.status and <product>.<field> columns.
 - Errors: {"error": {"code", "message", "request_id"}}. At most 5 concurrent single checks per account.
 
-Last reviewed: 2026-11-30.
+Last reviewed: 2026-12-14.

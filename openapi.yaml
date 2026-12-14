@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: NumDetect Zalo Account Checker API
-  version: '2026-11-30'
+  version: '2026-12-14'
   contact:
     url: https://numdetect.com/docs/
   description: Official NumDetect contract for zalo.
@@ -57,12 +57,11 @@ paths:
                   format: binary
                 products:
                   type: string
-                  description: Comma-separated product IDs, for example zalo
+                  description: Choose product IDs for one input type per job.
                 input_kind:
                   type: string
                   enum:
                   - phone
-                  - email
                 column:
                   type: integer
                   minimum: 0
@@ -131,7 +130,7 @@ paths:
   /api/v1/checks:
     post:
       operationId: createCheck
-      summary: Check one phone number or email address in real time
+      summary: Single check for Zalo
       requestBody:
         required: true
         content:
@@ -140,12 +139,10 @@ paths:
               type: object
               required:
               - products
+              - phone
               properties:
                 phone:
                   type: string
-                email:
-                  type: string
-                  format: email
                 country:
                   type: string
                 products:
